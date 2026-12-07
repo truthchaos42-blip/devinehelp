@@ -1,5 +1,7 @@
 # Devinehelp — Local-First Android Logcat, Compose, Gradle/R8 & AI Triage Workbench
 
+[![Devinehelp CI](https://github.com/truthchaos42-blip/devinehelp/actions/workflows/ci.yml/badge.svg)](https://github.com/truthchaos42-blip/devinehelp/actions/workflows/ci.yml)
+
 **Devinehelp** is a native Windows desktop app (Electron) and Android companion app (`devinehelp-android`) built for Android developers who want **0 ms deterministic crash fingerprinting**, **client-side R8 deobfuscation**, **private local AI triage via Ollama (`gemma4:e2b`)**, and **optional cloud escalation (Gemini API / Antigravity Agent)**—backed by a self-pruning 25-rule library that syncs directly to `.agents/AGENTS.md`.
 
 ## Architecture

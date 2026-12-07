@@ -108,6 +108,13 @@ const ANCHOR_RULES: AnchorRule[] = [
     after: 7,
   },
   {
+    label: 'Android Lint error',
+    pattern: /(?:\bLint found\s+\d+\s+error|:\d+:\s*Error:.*\[[A-Z][A-Za-z0-9_]+\])/,
+    weight: 84,
+    before: 1,
+    after: 6,
+  },
+  {
     label: 'Exception / Error',
     pattern: /\b[\w.$]*(?:Exception|Error):\s+\S+/,
     weight: 80,

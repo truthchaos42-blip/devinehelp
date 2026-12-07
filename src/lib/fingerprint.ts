@@ -21,6 +21,7 @@ const KOTLIN_COMPILER_PREFIX_RE =
   /^e:\s+(?:file:\/\/\/?)?(?:[^\r\n]*?[/\\])?([^/\\:\s*?"<>|]+\.kts?):\d+(?::\d+)?/im;
 
 const R8_MISSING_CLASS_RE = /\bMissing class\s+([\w.$]+)/;
+const ANDROID_LINT_ERROR_RE = /:\d+:\s*Error:[^\r\n]*\[([A-Z][A-Za-z0-9_]+)\]/;
 const ANR_PACKAGE_RE = /\bANR in\s+([\w.]+)/i;
 const APP_CHECK_WARN_RE =
   /\b(?:FirebaseAppCheck|Debug token was rejected|Error getting App Check token|App attestation failed)\b/i;
@@ -107,6 +108,18 @@ export function extractCrashFingerprint(logText: string): CrashFingerprint | nul
   }
 
   if (!exceptionFqcn && frames.length === 0) {
+    const lintMatch = ANDROID_LINT_ERROR_RE.exec(logText);
+    if (lintMatch) {
+      const ruleId = lintMatch[1];
+      const canonical = `androidlinterror@${ruleId.toLowerCase()}`;
+      return {
+        hash: `fp-${fnv1aHex(canonical)}`,
+        signature: `AndroidLintError @ ${ruleId}`,
+        exceptionType: 'AndroidLintError',
+        primaryLocation: ruleId,
+      };
+    }
+
     const anrMatch = ANR_PACKAGE_RE.exec(logText);
     if (anrMatch) {
       const pkg = anrMatch[1];

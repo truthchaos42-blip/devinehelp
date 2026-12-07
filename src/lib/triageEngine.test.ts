@@ -607,5 +607,15 @@ test('non-crash Android & Firebase warnings produce deterministic anchors and cr
   const providerWarn = '12-07 06:42:29.742 13774 13829 W ProviderInstaller: Failed to load providerinstaller module';
   const fpProvider = extractCrashFingerprint(providerWarn);
   assert.equal(fpProvider?.exceptionType, 'ProviderInstaller');
+
+  const lintFailureLog = [
+    '> Task :app:lintEnterpriseDebug FAILED',
+    'Lint found 1 error, 13 warnings. First failure:',
+    'C:\\Users\\truth\\AndroidStudioProjects\\textextracter\\app\\src\\main\\AndroidManifest.xml:3: Error: Permission exists without corresponding hardware <uses-feature android:name="android.hardware.telephony" android:required="false" /> tag [PermissionImpliesUnsupportedChromeOsHardware]',
+  ].join('\n');
+  const preparedLint = prepareLogInput(lintFailureLog);
+  assert.ok(preparedLint.matchedAnchors.includes('Android Lint error'));
+  assert.equal(preparedLint.crashFingerprint?.exceptionType, 'AndroidLintError');
+  assert.equal(preparedLint.crashFingerprint?.primaryLocation, 'PermissionImpliesUnsupportedChromeOsHardware');
 });
 
